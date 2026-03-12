@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INFRACRAFT CONCRETE HUB LIMITED</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7fc;
+            color: #1e2b37;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* header / navbar */
+        .navbar {
+            background-color: #0b2b3d;
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 4px solid #d49c3d;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+        }
+
+        .logo span {
+            font-size: 0.9rem;
+            font-weight: 300;
+            display: block;
+            color: #d4dde4;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: background 0.2s;
+            background-color: #1f4a5e;
+            margin: 0 0.2rem;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            background-color: #d49c3d;
+            color: #0b2b3d;
+        }
+
+        .nav-links a.active {
+            background-color: #d49c3d;
+            color: #0b2b3d;
+            font-weight: 600;
+        }
+
+        /* main container */
+        .container {
+            flex: 1;
+            width: 90%;
+            max-width: 1200px;
+            margin: 2rem auto;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px -10px rgba(0,20,30,0.2);
+            padding: 2.5rem 2rem;
+        }
+
+        /* page title */
+        .page-title {
+            font-size: 2.2rem;
+            color: #0b2b3d;
+            border-left: 8px solid #d49c3d;
+            padding-left: 1.5rem;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        /* cards / sections */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.8rem;
+            margin: 2rem 0 1rem;
+        }
+
+        .info-card {
+            background: #f8fafd;
+            border-radius: 20px;
+            padding: 1.8rem 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid #e6edf3;
+            transition: 0.15s;
+        }
+
+        .info-card:hover {
+            border-color: #d49c3d;
+        }
+
+        .info-card i {
+            font-size: 2.2rem;
+            color: #d49c3d;
+            margin-bottom: 1rem;
+        }
+
+        .info-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: #0b2b3d;
+            font-weight: 600;
+        }
+
+        .info-card p, .info-card a {
+            color: #2f4858;
+            text-decoration: none;
+            word-break: break-word;
+        }
+
+        .info-card a:hover {
+            text-decoration: underline;
+            color: #d49c3d;
+        }
+
+        .address-block {
+            background: #f0f4f9;
+            padding: 1.5rem;
+            border-radius: 18px;
+            margin: 2rem 0;
+            border-left: 6px solid #0b2b3d;
+            line-height: 1.8;
+            font-style: normal;
+        }
+
+        .address-block i {
+            margin-right: 0.5rem;
+            color: #d49c3d;
+            width: 1.5rem;
+        }
+
+        .footer-copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px dashed #b3c9d6;
+            color: #2f4858;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .footer-copyright i {
+            color: #b33b2c;
+        }
+
+        /* privacy & terms boxes */
+        .legal-box {
+            background: #f2f6fa;
+            padding: 2rem;
+            border-radius: 24px;
+            margin: 1.5rem 0;
+        }
+
+        .legal-box h2 {
+            color: #0b2b3d;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .legal-box p {
+            margin-bottom: 1.2rem;
+            color: #1f3a4b;
+        }
+
+        .legal-box ul {
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .legal-box li {
+            margin: 0.5rem 0;
+        }
+
+        /* contact specific */
+        .contact-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .contact-card {
+            background: #ffffff;
+            border: 1px solid #dee9f2;
+            border-radius: 28px;
+            padding: 2rem;
+            flex: 1 1 250px;
+            text-align: center;
+            box-shadow: 0 6px 14px rgba(0,32,64,0.03);
+        }
+
+        .contact-card i {
+            font-size: 2.8rem;
+            color: #d49c3d;
+            background: #f1e7d9;
+            padding: 1rem;
+            border-radius: 60px;
+        }
+
+        .contact-card .detail {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin: 1rem 0 0.2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 650px) {
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            .nav-links {
+                justify-content: center;
+            }
+            .container {
+                padding: 1.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- header with company name -->
+    <div class="navbar">
+        <div class="logo">
+            <h1>INFRACRAFT CONCRETE HUB <span>LIMITED</span></h1>
+        </div>
+        <div class="nav-links">
+            <a href="#home" class="active" onclick="showPage('home')">Home</a>
+            <a href="#contact" onclick="showPage('contact')">Contact</a>
+            <a href="#privacy" onclick="showPage('privacy')">Privacy Policy</a>
+            <a href="#terms" onclick="showPage('terms')">Terms & Conditions</a>
+        </div>
+    </div>
+
+    <!-- dynamic container -->
+    <div class="container" id="page-container">
+        <!-- content injected via js -->
+    </div>
+
+    <!-- COPYRIGHT notice (static, shown on every page below container) -->
+    <div style="text-align: center; margin: 0.5rem auto 2rem auto; font-size: 0.95rem; color: #2b4b5e;">
+        <i class="far fa-copyright"></i> 2025 INFRACRAFT CONCRETE HUB LIMITED. All rights reserved.
+    </div>
+
+    <script>
+        // data for the pages
+        const company = {
+            name: "INFRACRAFT CONCRETE HUB LIMITED",
+            business: "real estate and construction-related activities",
+            mobile: "9435706060",
+            email: "infracraftconcretehublimited@gmail.com",
+            about: "real estate and construction-related activities",
+            address: {
+                building: "NA",
+                premises: "Pillingkata",
+                street: "Lechiyagaon Hillside",
+                locality: "Bakrapara",
+                city: "Guwahati",
+                district: "Kamrup Metropolitan",
+                state: "Assam",
+                pin: "781029"
+            }
+        };
+
+        // full address string for display
+        function getFullAddress() {
+            return `${company.address.premises}, ${company.address.street}, ${company.address.locality}, ${company.address.city} - ${company.address.pin}, District: ${company.address.district}, ${company.address.state}`;
+        }
+
+        // home page (about + business details)
+        function homePage() {
+            return `
+                <h1 class="page-title">Building with integrity</h1>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <i class="fas fa-hard-hat"></i>
+                        <h3>Nature of Business</h3>
+                        <p>${company.business}</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-building"></i>
+                        <h3>About Us</h3>
+                        <p>${company.about}. We are committed to quality and timely delivery in every project.</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-phone-alt"></i>
+                        <h3>Contact</h3>
+                        <p><i class="fas fa-mobile-alt"></i> <a href="tel:${company.mobile}">${company.mobile}</a><br>
+                        <i class="far fa-envelope"></i> <a href="mailto:${company.email}">${company.email}</a></p>
+                    </div>
+                </div>
+
+                <div class="address-block">
+                    <i class="fas fa-map-pin"></i> <strong>Registered Address</strong><br><br>
+                    <i class="fas fa-home"></i> Building/Flat No.: ${company.address.building}<br>
+                    <i class="fas fa-sign"></i> Premises: ${company.address.premises}<br>
+                    <i class="fas fa-road"></i> Street: ${company.address.street}<br>
+                    <i class="fas fa-location-dot"></i> Locality: ${company.address.locality}<br>
+                    <i class="fas fa-city"></i> City: ${company.address.city}<br>
+                    <i class="fas fa-map"></i> District: ${company.address.district}<br>
+                    <i class="fas fa-flag"></i> State: ${company.address.state} — PIN: ${company.address.pin}
+                </div>
+
+                <div style="background: #eaf0f5; border-radius: 18px; padding: 1.5rem; margin: 2rem 0;">
+                    <i class="fas fa-quote-right" style="color:#d49c3d; font-size:2rem; float:right;"></i>
+                    <p style="font-size: 1.2rem;"><strong>INFRACRAFT CONCRETE HUB LIMITED</strong> — your trusted partner in real estate and construction across Guwahati and Assam. We bring durability and design together.</p>
+                </div>
+            `;
+        }
+
+        // contact page
+        function contactPage() {
+            return `
+                <h1 class="page-title">Get in touch</h1>
+                <div class="contact-methods">
+                    <div class="contact-card">
+                        <i class="fas fa-mobile-alt"></i>
+                        <div class="detail"><a href="tel:${company.mobile}">${company.mobile}</a></div>
+                        <div style="color:#4a6473;">Mobile (WhatsApp available)</div>
+                    </div>
+                    <div class="contact-card">
+                        <i class="fas fa-envelope-open-text"></i>
+                        <div class="detail"><a href="mailto:${company.email}">${company.email}</a></div>
+                        <div style="color:#4a6473;">Email us 24/7</div>
+                    </div>
+                    <div class="contact-card">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <div class="detail" style="font-size:1.2rem;">Corporate Office</div>
+                        <div style="margin-top:0.5rem;">${getFullAddress()}</div>
+                    </div>
+                </div>
+
+                <div class="address-block" style="margin-top:2rem;">
+                    <i class="fas fa-paper-plane"></i> <strong>Correspondence Address</strong><br><br>
+                    ${company.address.premises}, ${company.address.street},<br>
+                    ${company.address.locality}, ${company.address.city} — ${company.address.pin}<br>
+                    Kamrup Metropolitan, Assam, India
+                </div>
+
+                <div style="background:#1e3b4a; color:white; padding:1.5rem; border-radius:28px; margin-top:2rem;">
+                    <i class="fas fa-clock"></i> Office hours: Monday–Friday 9:00 AM – 6:00 PM<br>
+                    <span style="opacity:0.9;">Site visits by appointment only.</span>
+                </div>
+            `;
+        }
+
+        // privacy policy page
+        function privacyPage() {
+            return `
+                <h1 class="page-title">Privacy Policy</h1>
+                <div class="legal-box">
+                    <h2><i class="fas fa-shield-alt" style="color:#0b2b3d;"></i> Our commitment</h2>
+                    <p>At INFRACRAFT CONCRETE HUB LIMITED, accessible from our website and services, your privacy is of utmost importance. This Privacy Policy document outlines the types of information that is collected and recorded by us and how we use it.</p>
+                    
+                    <h3 style="margin-top:1.8rem;">Information we collect</h3>
+                    <p>If you contact us directly, we may receive additional information about you such as your name, email address, phone number, the contents of your message, and any other information you may choose to provide. When you visit our office or register on our site, we may ask for your contact details including name, company name, address, and mobile number (<strong>${company.mobile}</strong>).</p>
+                    
+                    <h3 style="margin-top:1.8rem;">How we use your information</h3>
+                    <ul>
+                        <li>To operate and maintain our services</li>
+                        <li>To improve customer service and respond to your inquiries more effectively</li>
+                        <li>To send periodic emails regarding projects, updates, or offers (you can opt out)</li>
+                        <li>To comply with legal obligations and real estate regulations</li>
+                    </ul>
+
+                    <h3 style="margin-top:1.8rem;">Sharing your information</h3>
+                    <p>We do not sell, trade, or rent your personal identification information to others. We may share generic aggregated demographic information not linked to any personal identification information with our business partners and government authorities if required by law.</p>
+
+                    <h3 style="margin-top:1.8rem;">Security</h3>
+                    <p>We adopt appropriate data collection, storage, and processing practices and security measures to protect against unauthorized access, alteration, disclosure or destruction of your personal information.</p>
+
+                    <p style="margin-top:2rem;"><i class="fas fa-check-circle" style="color:#d49c3d;"></i> By using our site, you consent to our privacy policy. This policy is effective as of 2025.</p>
+                </div>
+            `;
+        }
+
+        // terms and conditions page
+        function termsPage() {
+            return `
+                <h1 class="page-title">Terms & Conditions</h1>
+                <div class="legal-box">
+                    <h2><i class="fas fa-file-contract"></i> Terms of use</h2>
+                    <p>Welcome to INFRACRAFT CONCRETE HUB LIMITED. By accessing or using our services, you agree to be bound by these terms. If you disagree with any part, you may not access our services.</p>
+                    
+                    <h3 style="margin-top:1.8rem;">1. Business nature & scope</h3>
+                    <p>Our business includes real estate development, construction contracts, consultancy, and related activities as per the memorandum. All projects are subject to local laws and approvals.</p>
+                    
+                    <h3>2. Intellectual property</h3>
+                    <p>Content on this site (logos, text, graphics) is owned by INFRACRAFT CONCRETE HUB LIMITED and protected by copyright laws. You may not reproduce or distribute without written consent.</p>
+                    
+                    <h3>3. Limitation of liability</h3>
+                    <p>In no event shall INFRACRAFT CONCRETE HUB LIMITED, nor its directors or employees, be liable for any indirect, incidental, or consequential damages arising out of the use or inability to use our materials or services.</p>
+                    
+                    <h3>4. Third-party links</h3>
+                    <p>Occasionally we may link to third-party websites. We have no responsibility over the content or practices of these sites.</p>
+                    
+                    <h3>5. Governing law</h3>
+                    <p>These terms shall be governed by the laws of India and the state of Assam. Any disputes will be subject to the exclusive jurisdiction of courts in Guwahati.</p>
+                    
+                    <h3>6. Contact information</h3>
+                    <p>For any questions about these Terms, please contact us at:<br>
+                    📞 ${company.mobile}  |  ✉️ ${company.email}<br>
+                    Address: ${getFullAddress()}</p>
+
+                    <p style="border-left: 4px solid #d49c3d; padding-left:1rem; margin-top:2rem;">Last updated: April 2025. INFRACRAFT CONCRETE HUB LIMITED reserves the right to revise these terms at any time.</p>
+                </div>
+            `;
+        }
+
+        // page display controller
+        function showPage(pageId) {
+            const container = document.getElementById('page-container');
+            let content = '';
+
+            if (pageId === 'home') content = homePage();
+            else if (pageId === 'contact') content = contactPage();
+            else if (pageId === 'privacy') content = privacyPage();
+            else if (pageId === 'terms') content = termsPage();
+
+            container.innerHTML = content;
+
+            // update active class on nav
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${pageId}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // initial load (home)
+        window.onload = function() {
+            showPage('home');
+            // handle hash change if someone enters with eg #contact
+            if (window.location.hash) {
+                const hash = window.location.hash.substring(1); // remove #
+                if (['home','contact','privacy','terms'].includes(hash)) {
+                    showPage(hash);
+                } else {
+                    showPage('home');
+                }
+            }
+        };
+
+        // optional: when clicking links, update hash and page
+        window.addEventListener('hashchange', function() {
+            const hash = window.location.hash.substring(1);
+            if (['home','contact','privacy','terms'].includes(hash)) {
+                showPage(hash);
+            } else {
+                showPage('home');
+            }
+        });
+    </script>
+
+    <!-- static footer note (extra copyright within container?) but we already have global footer -->
+    <!-- small extra inline to assure copyright appears twice? but only once is enough. -->
+</body>
+</html>
